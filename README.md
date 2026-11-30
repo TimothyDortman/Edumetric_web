@@ -3,13 +3,19 @@
 ## Быстрый запуск через Docker
 
 1. Установите и запустите Docker Desktop.
-2. Скачайте репозиторий и откройте Terminal в его корневой папке:
+   На Windows после установки дождитесь, пока Docker Desktop покажет статус **Engine running**.
+2. Скачайте репозиторий и откройте Terminal в его корневой папке.
+   На Windows подойдут **PowerShell**, Windows Terminal или Git Bash:
 
 ```bash
 git clone https://github.com/TimothyDortman/Edumetric_web.git
 cd Edumetric_web
 docker compose up --build -d
 ```
+
+В PowerShell команды выполняются точно так же. Если Git ещё не установлен,
+скачайте проект кнопкой **Code → Download ZIP**, распакуйте архив и откройте
+PowerShell в распакованной папке.
 
 3. Откройте сайт: [http://localhost:5500](http://localhost:5500).
    Кабинет: [http://localhost:5500/learning.html](http://localhost:5500/learning.html).
@@ -22,6 +28,10 @@ docker compose up --build -d
 ```bash
 docker compose down
 ```
+
+В Docker Desktop проект можно остановить и запустить без командной строки:
+откройте **Containers**, выберите `edumetric-integrated` и используйте кнопки
+**Stop** или **Start**.
 
 После изменения backend пересоберите контейнер:
 
