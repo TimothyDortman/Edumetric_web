@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    working_dir: /app
+    volumes:
+      - ./backend/edumetric.db:/app/edumetric.db
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    image: python:3.13-slim
+    working_dir: /site
+    command: ["python", "-m", "http.server", "5500", "--bind", "0.0.0.0"]
+    volumes:
+      - ./frontend:/site:ro
+    ports:
+      - "5500:5500"
+    depends_on:
+      - backend
+    restart: unless-stopped

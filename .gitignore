@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+backend/.env
+backend/.venv/
+backend/__pycache__/
+*.db-shm
+*.db-wal
+*.log
+
+# Local backups and temporary exports
+*.bak
+*.backup
+backups/

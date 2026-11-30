@@ -1,0 +1,4 @@
+.env
+.venv/
+edumetric.db
+__pycache__/
