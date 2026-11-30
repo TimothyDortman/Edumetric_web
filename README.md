@@ -1,5 +1,36 @@
 # EDUMETRIC — интеграционный прототип
 
+## Быстрый запуск через Docker
+
+1. Установите и запустите Docker Desktop.
+2. Скачайте репозиторий и откройте Terminal в его корневой папке:
+
+```bash
+git clone https://github.com/TimothyDortman/Edumetric_web.git
+cd Edumetric_web
+docker compose up --build -d
+```
+
+3. Откройте сайт: [http://localhost:5500](http://localhost:5500).
+   Кабинет: [http://localhost:5500/learning.html](http://localhost:5500/learning.html).
+   Документация API: [http://localhost:8000/docs](http://localhost:8000/docs).
+
+В Docker Desktop проект появится во вкладке **Containers** под именем `edumetric-integrated`. Его можно запускать, останавливать и перезапускать кнопками **Start**, **Stop** и **Restart**.
+
+Остановить проект:
+
+```bash
+docker compose down
+```
+
+После изменения backend пересоберите контейнер:
+
+```bash
+docker compose up --build -d
+```
+
+Frontend подключён к локальной папке `frontend/`, поэтому HTML/CSS/JS можно редактировать без пересборки образа. Локальная SQLite-база не хранится в Git; при необходимости она создаётся и сохраняется на компьютере в `backend/edumetric.db`.
+
 Этот пакет объединяет:
 
 1. **Публичный и демонстрационный интерфейс** (`frontend/index.html`) и отдельный серверный учебный кабинет (`frontend/learning.html`).

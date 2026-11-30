@@ -8,6 +8,7 @@ backend/.venv/
 backend/__pycache__/
 *.db-shm
 *.db-wal
+*.db
 *.log
 
 # Local backups and temporary exports
